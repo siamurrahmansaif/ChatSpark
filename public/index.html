@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <!-- interactive-widget: lets the Android keyboard shrink the page instead of covering it -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>ChatSpark: anonymous random chat (18+)</title>
+  <meta name="description" content="Anonymous random text chat with mini-games. Adults only.">
+  <meta name="theme-color" content="#0d0b1f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="glass">
+    <div class="brand">
+      <b>⚡ ChatSpark</b>
+      <small><span class="dot"></span><span id="online">0</span> online</small>
+    </div>
+    <nav>
+      <button id="btnGames" class="icon" title="Games" aria-label="Games">🎮</button>
+      <button id="btnTheme" class="icon" title="Change theme" aria-label="Change theme">🎨</button>
+      <button id="btnSound" class="icon" title="Sound on/off" aria-label="Sound on or off">🔔</button>
+      <button id="btnReport" class="icon" title="Report and block" aria-label="Report and block" disabled>🚩</button>
+    </nav>
+    <div id="themeMenu" class="menu" hidden>
+      <button data-theme-name="dark">🌙 Midnight Spark</button>
+      <button data-theme-name="light">☀️ Light</button>
+      <button data-theme-name="aurora">🌌 Aurora wallpaper</button>
+      <button data-theme-name="sunset">🌇 Sunset wallpaper</button>
+    </div>
+  </header>
+
+  <!-- ===== TOP BANNER (shown only when NOT in a live chat, see client.js) ===== -->
+  <div id="topAd" class="ad ad-top">
+    <!-- AD SLOT: TOP SLIM BANNER 320x50 -->
+  </div>
+
+  <!-- Warning banner and toast -->
+  <div id="banner" role="alert" hidden></div>
+  <div id="toast" role="alert" hidden></div>
+
+  <main>
+    <!-- Start and waiting screen -->
+    <section id="lobby">
+      <div class="logo" id="lobbyIcon">⚡</div>
+      <h1 id="lobbyTitle">Meet someone new</h1>
+      <p id="lobbyText">Anonymous text chat and mini-games. No sign-up. Adults only.</p>
+      <button id="btnStart" class="primary">Start chatting</button>
+      <div class="ad ad-box">
+        <!-- AD SLOT: WAITING SCREEN 300x250 -->
+      </div>
+      <p class="links">
+        <a href="#" data-open="terms">Terms of Service</a> ·
+        <a href="#" data-open="privacy">Privacy Policy</a>
+      </p>
+    </section>
+
+    <!-- Chat messages -->
+    <section id="messages" aria-live="polite" hidden></section>
+  </main>
+
+  <!-- ===== FOOTER (typing area) ===== -->
+  <footer class="glass" hidden>
+    <div id="typing" hidden>Stranger is typing<i>.</i><i>.</i><i>.</i></div>
+    <div id="replyBar" hidden>
+      <div><b id="replyName"></b><span id="replyText"></span></div>
+      <button id="replyCancel" class="icon" aria-label="Cancel reply">✕</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <button type="button" id="btnNext" class="pill">Next ⏭</button>
+      <input id="input" maxlength="500" placeholder="Type a message…" enterkeyhint="send" aria-label="Message">
+      <button id="btnSend" class="primary send" aria-label="Send">➤</button>
+    </form>
+  </footer>
+
+  <!-- ===== GAME PANEL (slides in, chat stays open) ===== -->
+  <aside id="games" class="glass">
+    <div class="games-head">
+      <div class="tabs">
+        <button data-tab="tod" class="active">Truth/Dare</button>
+        <button data-tab="ttt">Tic-Tac-Toe</button>
+        <button data-tab="wyr">Would You Rather</button>
+      </div>
+      <button id="gamesClose" class="icon" aria-label="Close games">✕</button>
+    </div>
+
+    <div class="tab" id="tab-tod">
+      <div id="todCard" class="card">Pick one. You will both see the card.</div>
+      <div class="row">
+        <button class="primary" data-tod="truth">Truth</button>
+        <button class="primary pink" data-tod="dare">Dare</button>
+      </div>
+    </div>
+
+    <div class="tab" id="tab-ttt" hidden>
+      <p id="tttStatus" class="status">Start a round with your stranger.</p>
+      <div id="board"></div>
+      <p id="tttScore" class="status"></p>
+      <button id="tttStart" class="primary">Start / New round</button>
+    </div>
+
+    <div class="tab" id="tab-wyr" hidden>
+      <p id="wyrStatus" class="status">Answer secretly. Choices show when you both pick.</p>
+      <div id="wyrOptions"></div>
+      <button id="wyrNew" class="primary">New question</button>
+    </div>
+  </aside>
+</div>
+
+<!-- ===== 18+ GATE ===== -->
+<dialog id="gate">
+  <h2>Before you start 🔞</h2>
+  <ul>
+    <li>You are <b>18 or older</b>.</li>
+    <li>No abuse, harassment, sexual content or anything illegal.</li>
+    <li>Never share phone numbers, addresses or social accounts.</li>
+    <li>Strangers can lie. You are responsible for your own messages.</li>
+  </ul>
+  <p class="links"><a href="#" data-open="terms">Terms</a> · <a href="#" data-open="privacy">Privacy</a></p>
+  <button id="btnAgree" class="primary">I am 18+ and agree to the rules</button>
+  <button id="btnDecline" class="pill">Cancel</button>
+</dialog>
+
+<dialog id="terms">
+  <h2>Terms of Service</h2>
+  <p><b>Adults only.</b> You must be at least 18 to use ChatSpark.</p>
+  <p><b>Your responsibility.</b> You are solely responsible for the messages you send.</p>
+  <p><b>Not allowed:</b> abuse, hate, harassment, threats, sexual content, anything involving minors, scams, spam, sharing personal information, or breaking any law.</p>
+  <p><b>Moderation.</b> Automatic filters may block messages. Abuse or a user report can get your connection banned for 24 hours. Filters are not perfect.</p>
+  <p><b>No warranty.</b> The service is provided as is. Strangers are not verified. Leave any chat that makes you uncomfortable.</p>
+  <p>Contact: <a href="mailto:support@chatspark.app">support@chatspark.app</a></p>
+  <button class="primary" data-close>Close</button>
+</dialog>
+
+<dialog id="privacy">
+  <h2>Privacy Policy</h2>
+  <p><b>No accounts, no chat database.</b> Messages pass through server memory to your partner and are not saved or logged by this app.</p>
+  <p><b>Temporary data.</b> To stop abuse, the server keeps a scrambled (hashed) form of your IP address in memory, with warning counts and bans, for up to 24 hours. It is lost when the server restarts.</p>
+  <p><b>Your browser</b> remembers your theme and sound setting.</p>
+  <p><b>Third parties.</b> Our hosting provider may keep technical logs such as IP addresses. If ads are shown, ad networks may use cookies under their own policies.</p>
+  <p><b>Your partner</b> can copy or screenshot what you write.</p>
+  <p>You are solely responsible for your messages. Contact: <a href="mailto:support@chatspark.app">support@chatspark.app</a></p>
+  <button class="primary" data-close>Close</button>
+</dialog>
+
+<dialog id="reportBox">
+  <h2>Report and block?</h2>
+  <p>The chat ends now and this person is banned for 24 hours. Use this only for real abuse.</p>
+  <button id="btnReportYes" class="primary pink">Report and block</button>
+  <button class="pill" data-close>Cancel</button>
+</dialog>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+</body>
+</html>
